@@ -1,4 +1,4 @@
-
+# Why OpenPojo?
 A lot of developers feel that there is no need to test getters/setters or other aspects of simple objects, I STRONGLY disagree and here is why.
 
 Most developers have seen the problem of `name = name` assignment in the setter, and know that since it should be `this.name = name` one way to solve it is through making parameters final.
