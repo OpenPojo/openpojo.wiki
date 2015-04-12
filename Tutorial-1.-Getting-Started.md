@@ -1,4 +1,4 @@
-# Tutorial - Getting Started
+# Getting Started
 ## Simple Test
 Suppose you have the following class _Person_ that you would like to test its getters and setters.
 
