@@ -96,3 +96,18 @@ Sometimes you want to combine more than one filter in one, FilterChain enables e
         new FilterChain(new FilterSyntheticClasses(), new FilterNonConcrete());
   PojoClassFactory.getPojoClassesRecursively(packageName, filterSyntheticAndNonConcrete);
 ```
+
+### I don't like those filters, I want to use my own
+Sure, just implement PojoClassFilter and write your logic in the include method.
+
+For example, include only final classes (i.e. filter out any non-final classes):
+``` Java
+public class FilterNonFinalClasses implements PojoClassFilter {
+
+  // true includes this class, false excludes it.
+  public boolean include(final PojoClass pojoClass) {
+    return pojoClass.isFinal();
+  }
+```
+
+##### If you have implemented a cool filter and would like to have it added to the library open an issue and let me know, or better yet, send me a pull request.
