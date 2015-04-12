@@ -3,7 +3,7 @@
 Suppose that now instead of writing one test per class you'd like to validate that all your POJO's that are used for data transfer in and out of the database or some other system are behaving correctly.
 
 ``` Java
-public class ValidateAll {
+public class SinglePackageTest {
   private String packageName = "com.mycompany.data";  // The package to be tested
   private List<PojoClass> pojoClasses;
   private PojoValidator pojoValidator;
