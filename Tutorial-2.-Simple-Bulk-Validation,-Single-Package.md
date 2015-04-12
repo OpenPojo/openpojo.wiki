@@ -4,13 +4,16 @@ Suppose that now instead of writing one test per class you'd like to validate th
 
 ``` Java
 public class SinglePackageTest {
-  private String packageName = "com.mycompany.data";  // The package to be tested
+  // The package to be tested
+  private String packageName = "com.mycompany.data";
+
   private List<PojoClass> pojoClasses;
   private PojoValidator pojoValidator;
 
   @Before
   public void setup() {
-    pojoClasses = PojoClassFactory.getPojoClasses(packageName); // Get all classes in the package
+    // Get all classes in the package
+    pojoClasses = PojoClassFactory.getPojoClasses(packageName);
 
     // Setup the validation criteria
     pojoValidator = new PojoValidator();
