@@ -28,7 +28,7 @@ public class PersonTest {
     pojoValidator.addRule(new SetterMustExistRule());
     pojoValidator.addRule(new GetterMustExistRule());
 
-    // Lets also validate that they are behaving as expected (i.e. no value tampering occurs).
+    // Lets also validate that they are behaving as expected
     pojoValidator.addTester(new SetterTester());
     pojoValidator.addTester(new GetterTester());
     
