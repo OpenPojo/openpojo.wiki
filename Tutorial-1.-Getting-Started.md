@@ -1,4 +1,11 @@
 # Getting Started
+## Setting up
+
+You will need the following
+  1. JDK 1.5+
+  2. OpenPojo jar in your classpath - see http://bit.ly/openpojo-latest or [Maven](http://search.maven.org/#search%7Cga%7C1%7Cg%3Acom.openpojo)
+  3. Optional - ASM 5.03+, will only be needed if you plan to test abstract classes.
+
 ## Simple Test
 Suppose you have the following class _Person_ that you would like to test its getters and setters.
 
