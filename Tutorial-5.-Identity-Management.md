@@ -172,5 +172,5 @@ Additionally, if you try to compare equality on non-completely constructed Perso
   Person person2 = new Person();
   person1.equals(person2);  // An exception is thrown.
 ```
-This exception will tell you that you are trying to compare two incomplete business objects to each other.<br>
+This exception will tell you that you are trying to compare two incomplete business objects to each other.<br><br>
 This will help you catch scenarios where you end up persisting blank records in your DB, or putting those blank records in Sets or in the cache.  And that is a good thing!<br>
