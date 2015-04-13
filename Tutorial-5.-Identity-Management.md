@@ -46,7 +46,8 @@ For example
 ``` Java
   Object object = new Object();
   System.out.println("toString: " + object);
-  System.out.println("toString: " + object.getClass().getName()  + "@" + Integer.toHexString(object.hashCode()));
+  System.out.println("toString: " + object.getClass().getName()
+             + "@" + Integer.toHexString(object.hashCode()));
 ```
 Output:
 ```
