@@ -75,10 +75,10 @@ Because this stuff matters, a great deal in fact, and if you plan to use your da
     
 ##### 2. The issues you must pay attention to
 Every _model object_ in your system must define what makes it unique.  This is important so you don't end up with multiple copies of the same object that you can't reconcile because their identity is unmanaged.<br>
-For example, in your database, the table _Employee_ will have a social security #, or some other unique business constraint key that identifies that person so you the down stream business processes, like payroll are able to distinguish that a payment has been made, or not even if the process is interrupted half way through and restarted.<br>
-Additionally, your O.R. (object relational mapping process) needs to cache stuff that is read from the database to speed up retrieval process.  This caching is impossible if the OR mapping can't answer the simple question "Have I seen you before" which requires a quick hash lookup - using the value from the hashCode + a call to equals if a hash yields a hit to ensure this is not just a hash collision.<br>
-Also, all O.R. vendors will discourage usage of Database primary key for equality as it is possible that a comparison before persistence for equality will occur and should return true / false base on the actual data.<br>
-Lastly, maintenance of equality, hashCode and toString while changing data fields in the class can be quite a chore and is often missed.
+For example, in your database, the table _Employee_ will have a social security #, or some other unique business constraint key that identifies that person so you the down stream business processes, like payroll are able to distinguish that a payment has been made, or not even if the process is interrupted half way through and restarted.<br><br>
+Additionally, your O.R. (object relational mapping tool) needs to cache stuff that is read from the database to speed up retrieval process.  This caching is impossible if the OR mapping can't answer the simple question "Have I seen you before?" which requires a quick hash lookup - using the value from the hashCode and a call to equals if a hash yields a hit to ensure this is not just a hash collision.<br><br>
+Also, all O.R. vendors will discourage usage of Database primary key for equality as it is possible that a call to equals occurs before persistence is done and should return true / false base on the actual data.<br><br>
+Lastly, the maintenance of equality, hashCode and toString while changing data fields in the class can be quite a chore and is often missed.  I have experienced this first hand!! 
 
 ## The OpenPojo Solution to the problem
 Whenever you create a class annotate your fields on how you want the equality and hashCode to treat them, and let the toString always print all data on all the fields.<br>
