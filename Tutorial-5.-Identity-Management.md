@@ -79,7 +79,7 @@ Every _model object_ in your system must define what makes it unique.  This is i
 For example, in your database, the table _Employee_ will have a social security #, or some other unique business constraint key that identifies that person so you the down stream business processes, like payroll are able to distinguish that a payment has been made, or not even if the process is interrupted half way through and restarted.<br><br>
 Additionally, your O.R. (object relational mapping tool) needs to cache stuff that is read from the database to speed up retrieval process.  This caching is impossible if the OR mapping can't answer the simple question "Have I seen you before?" which requires a quick hash lookup - using the value from the hashCode and a call to equals if a hash yields a hit to ensure this is not just a hash collision.<br><br>
 Also, all O.R. vendors will discourage usage of Database primary key for equality as it is possible that a call to equals occurs before persistence is done and should return true / false base on the actual data.<br><br>
-Lastly, the maintenance of equality, hashCode and toString while changing data fields in the class can be quite a chore and is often missed.  I have experienced this first hand!! 
+Lastly, the maintenance of equality, hashCode and toString while changing data fields in the class can be quite a chore and is often missed.  I have experienced this first hand!!
 
 ## The OpenPojo Solution to the problem
 Whenever you create a class annotate your fields on how you want the equality and hashCode to treat them, and let the toString always print all data on all the fields.<br>
@@ -174,4 +174,8 @@ Additionally, if you try to compare equality on non-completely constructed Perso
   person1.equals(person2);  // An exception is thrown.
 ```
 This exception will tell you that you are trying to compare two incomplete business objects to each other.<br><br>
-This will help you catch scenarios where you end up persisting blank records in your DB, or putting those blank records in Sets or in the cache.  And that is a good thing!<br>
+This will help you catch scenarios where you end up persisting blank records in your DB, or putting those blank records in Sets, HashMap or in a cache.  And that is a good thing!<br>
+
+###### Further Readings
+* [How HashMaps work](http://javarevisited.blogspot.com/2011/02/how-hashmap-works-in-java.html)
+* [Hibernate Implementing equals() and hashCode()](http://docs.jboss.org/hibernate/core/4.0/manual/en-US/html/persistent-classes.html#persistent-classes-equalshashcode)
