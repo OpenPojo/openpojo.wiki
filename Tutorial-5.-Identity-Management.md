@@ -56,7 +56,7 @@ toString: java.lang.Object@6d86b085
 ```
 
 ### Why am I talking about all of this?
-Because this stuff matters, a great deal in fact, and if you plan to use your data structures in caching or persistence, it will matter even more.
+Because this stuff matters, a great deal in fact, and if you plan to use your data structures in caching or persistence, it will matter even more.  I have seen many bugs crop up because the basic identity properties weren't managed properly.  I recall working with a team that was loading rows from the DB with customer contact information to send emails, and the reliance was on uniqueness (i.e. equality) depended on an older set of fields that was no longer accurate.  This caused a major outage for that team because as they loaded the various customers, the application kept loading the same contact information since hibernate kept "finding" that it had that object in the cache anyway and there was no need to reload it.
 
 #### Issues with equals, hashCode and toString
 ##### 1. The rules you must follow
@@ -126,7 +126,7 @@ public final class Person implements Serializable {
   private String lastName;
 
   private Timestamp created;
-  private Timestamp lastupdated;
+  private Timestamp lastUpdated;
 
   // [... getters / setters ...]
 
