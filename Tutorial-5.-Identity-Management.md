@@ -56,8 +56,11 @@ toString: java.lang.Object@6d86b085
 ```
 
 ### Why am I talking about all of this?
-Because this stuff matters, a great deal in fact, and if you plan to use your data structures in caching or persistence, it will matter even more.  I have seen many bugs crop up because the basic identity properties weren't managed properly.  I recall working with a team that was loading rows from the DB with customer contact information to send emails, and the reliance was on uniqueness (i.e. equality) depended on an older set of fields that was no longer accurate.  This caused a major outage for that team because as they loaded the various customers, the application kept loading the same contact information since hibernate kept "finding" that it had that object in the cache anyway and there was no need to reload it.
+Because this stuff matters, a great deal in fact, and if you plan to use your data structures in caching or persistence, it will matter even more.  I recall working with a team once, many years ago, that was loading rows from the DB with customer contact information to send emails.  The customer contact card relied on older set of fields for equality which was not unique in the DB and was no longer accurate.  The application kept loading the same contact information for each customer since hibernate kept "finding" that the loaded item was "equals" to a cached item, so it would abandon processing the loaded item and use what was in the cache.<br><br>
+The flip side is if you don't implement equality at all, rendering your cache usage useless.<br><br>
 
+You want to utilize your cache, hence implement equals & hashCode, and you should expect that equals and hashCode remain in-sync with the fields declared. 
+ 
 #### Issues with equals, hashCode and toString
 ##### 1. The rules you must follow
   1. equals and hashCode must be managed together, because two equal objects _must_ return the same hashCode.
