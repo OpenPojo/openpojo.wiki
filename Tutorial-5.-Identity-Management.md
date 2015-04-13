@@ -81,7 +81,7 @@ Additionally, your O.R. (object relational mapping tool) needs to cache stuff th
 Also, all O.R. vendors will discourage usage of Database primary key for equality as it is possible that a call to equals occurs before persistence is done and should return true / false base on the actual data.<br><br>
 Lastly, the maintenance of equality, hashCode and toString while changing data fields in the class can be quite a chore and is often missed.  I have experienced this first hand!!
 
-## The OpenPojo Solution to the problem
+## The OpenPojo solution to the problem
 Whenever you create a class annotate your fields on how you want the equality and hashCode to treat them, and let the toString always print all data on all the fields.<br>
 ### A Full working example
 ``` Java
