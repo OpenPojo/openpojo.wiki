@@ -98,8 +98,8 @@ public final class Person implements Serializable {
   }
 
   // Full Constructor.
-  public Person(String id, String socialSecurityNumber, String firstName, String lastName,
-           Timestamp created, Timestamp lastUpdated) {
+  public Person(String id, String socialSecurityNumber, String firstName,
+           String lastName, Timestamp created, Timestamp lastUpdated) {
     this(socialSecurityNumber, firstName, lastName);
     this.id = id;
     this.created = created;
