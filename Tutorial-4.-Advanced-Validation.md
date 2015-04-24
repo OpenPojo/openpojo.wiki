@@ -53,10 +53,12 @@ public class PojoTest {
     pojoValidator.addRule(new NoFieldShadowingRule());
 
     // What about public fields, use one of the following rules
-      // Don't allow declaration of ANY public fields in a Pojo.
-    pojoValidator.addRule(new NoPublicFieldsRule());
-      // OR allow them but they must be static and final.
+
+      // allow them only if they are static and final.
     pojoValidator.addRule(new NoPublicFieldsExceptStaticFinalRule());
+
+      // Or you can be more restrictive and not allow ANY public fields in a Pojo.
+    // pojoValidator.addRule(new NoPublicFieldsRule());
 
     /****
      * Create Testers to validate the behavior of the classes at runtime.
