@@ -2,13 +2,13 @@
 ## The Problem
 It is rarely the case that all you want to do is just validate getters and setters.<br>
 ##### Have you ever
-* **Missed** a serialVersionUID on a serializable?
-* Ever declared something as int then resorted to -1 to indicate its not set?
-  * Or regretted using a primitive boolean because you needed three states later on (unset, true and false)?
-* Declared a field static and modified it accidentally causing all sorts of issues?
-* Accidentally shadowed a field declared in a parent class?
+* *Missed* a serialVersionUID on a serializable?
+* Declared something as *int* then resorted to -1 to indicate its not set?
+  * Or regretted using a *primitive boolean* because you needed three states later on (unset, true and false)?
+* Declared a field *static* and modified it accidentally causing all sorts of issues?
+* Accidentally *shadowed a field* declared in a parent class?
 
-If any of this rings a bell, you aren't alone, I have don it too, and that is why you'll want your PojoValidator to **get smarter** about what it looks for, a LOT smarter.
+If any of this rings a bell, you aren't alone, I have done it too, and that is why you'll want your PojoValidator to **get smarter** about what it looks for, a LOT smarter.
 
 ## Possible Solution
 To make our PojoValidator smarter, we'll load it up with rules, we want to be careful around what we load it up with and the compatibility of some of those rules, here is a good list to start with:
