@@ -19,7 +19,8 @@ It is designed to ensure that your tests are named properly so they will be run 
 ##### This is the default behavior in [*maven-surefire-plugin*] (https://maven.apache.org/surefire/maven-surefire-plugin/examples/inclusion-exclusion.html) and others
 ``` JAVA
 public class StructuralTest {
-  // The package to be tested - typically your top level package, you want to run this against everything
+  // The package to be tested
+  // Typically your top level package, you want to run this against everything
   private String topLevelPackageName = "com.mycompany";
   private PojoValidator pojoValidator;
 
@@ -69,7 +70,8 @@ public class StructuralTest {
 
   @Test
   public void allTestsMustBeProperlyNamed() {
-    List<PojoClass> pojoClasses = PojoClassFactory.getPojoClassesRecursively(topLevelPackageName, null);
+    List<PojoClass> pojoClasses = 
+            PojoClassFactory.getPojoClassesRecursively(topLevelPackageName, null);
     for (PojoClass pojoClass : pojoClasses) {
       pojoValidator.runValidation(pojoClass);
     }
