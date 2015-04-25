@@ -8,7 +8,7 @@ Structural validation helps you answer questions like:
   * Are my tests in the right location - i.e. do I have tests in production code?
   * ...etc.
 
-## TestClassMustBeProperlyNamedRule Rule - Catch your Zombie Tests
+## TestClassMustBeProperlyNamedRule - Catch your Zombie Tests
 A new class was introduced to help with structural validation called TestClassMustBeProperlyNamedRule.
 
 It is designed to ensure that your tests are named properly so they will be run in the build server as well as they do in you IDE.
