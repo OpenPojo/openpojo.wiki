@@ -31,7 +31,8 @@ public class StructuralTest {
 
   @Test
   public void allTestsMustBeProperlyNamed() {
-    List<PojoClass> pojoClasses = PojoClassFactory.getPojoClassesRecursively(topLevelPackageName, null);
+    List<PojoClass> pojoClasses = 
+            PojoClassFactory.getPojoClassesRecursively(topLevelPackageName, null);
     for (PojoClass pojoClass : pojoClasses) {
       pojoValidator.runValidation(pojoClass);
     }
@@ -59,7 +60,8 @@ public class StructuralTest {
     suffixTokens.add("IT");
     suffixTokens.add("ITCase");    
 
-    Rule testClassMustBeProperlyNamedRule = TestClassMustBeProperlyNamedRule(prefixTokens, suffixTokens);
+    Rule testClassMustBeProperlyNamedRule =
+            TestClassMustBeProperlyNamedRule(prefixTokens, suffixTokens);
 
     pojoValidator = new PojoValidator();
     pojoValidator.addRule(testClassMustBeProperlyNamedRule);
