@@ -7,28 +7,13 @@ public class SinglePackageTest {
   // The package to be tested
   private String packageName = "com.mycompany.data";
 
-  private List<PojoClass> pojoClasses;
-  private PojoValidator pojoValidator;
-
-  @Before
-  public void setup() {
-    // Get all classes in the package
-    pojoClasses = PojoClassFactory.getPojoClasses(packageName);
-
-    // Setup the validation criteria
-    pojoValidator = new PojoValidator();
-
-    pojoValidator.addRule(new SetterMustExistRule());
-    pojoValidator.addRule(new GetterMustExistRule());
-
-    pojoValidator.addTester(new SetterTester());
-    pojoValidator.addTester(new GetterTester());
-  }
-
   @Test
   public void validate() {
-    for (PojoClass pojoClass : pojoClasses)
-      pojoValidator.runValidation(pojoClass);
+    Validator validator = ValidatorBuilder.create()
+                            .with(new SetterMustExistRule(), new GetterMustExistRule())
+                            .with(new SetterTester(), new GetterTester())
+                            .build();
+    validator.validate(packageName);
   }
 }
 ```
