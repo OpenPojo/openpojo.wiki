@@ -145,7 +145,7 @@ public final class Person implements Serializable {
 
   @Override
   public String toString() {
-    BusinessIdentity.toString(this);
+    return BusinessIdentity.toString(this);
   }
 }
 ```
