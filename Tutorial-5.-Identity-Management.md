@@ -57,9 +57,7 @@ toString: java.lang.Object@6d86b085
 
 ### Why am I talking about all of this?
 Because this stuff matters, a great deal in fact, and if you plan to use your data structures in caching or persistence, it will matter even more.  I recall working with a team once, many years ago, that was loading rows from the DB with customer contact information to send emails.  The customer contact card relied on older set of fields for equality which was not unique in the DB and was no longer accurate.  The application kept loading the same contact information for each customer since hibernate kept "finding" that the loaded item was "equals" to a cached item, so it would abandon processing the loaded item and use what was in the cache.<br><br>
-The flip side is if you don't implement equality at all, rendering your cache usage useless.<br><br>
-
-You want to utilize your cache, hence implement equals & hashCode, and you should expect that equals and hashCode remain in-sync with the fields declared. 
+The flip side is if you don't manage identity properly your cache usage will be ineffective at best (every object is unique) or straight out corrupted at worst (looking for A, returns B).<br><br>
  
 #### Issues with equals, hashCode and toString
 ##### 1. The rules you must follow
@@ -72,7 +70,7 @@ You want to utilize your cache, hence implement equals & hashCode, and you shoul
     5. For any non-null reference x, x.equals(null) should return false.
   3. hashCode should be
     1. Consistent: without modifying an object, multiple calls to hashCode must return the same value.
-    2. Relatable to equality: equals objects must return the same hashCode, unequal objects may or may not return the same hashCode.
+    2. Relatable to equality: equal objects must return the same hashCode, unequal objects may or may not return the same hashCode.
   4. toString is mostly used for debugging, sometimes to display to the user and so it should
     1. Return a string that is human readable and understandable.
   5. Every time you modify the data in a class - add / remove fields, maintenance must be performed on equals, hashCode and toString to maintain.
