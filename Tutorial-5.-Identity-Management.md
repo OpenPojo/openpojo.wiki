@@ -1,4 +1,3 @@
-# Tutorial 5. Identity Management
 ## What is Identity Management?
 In Java a class' identity is defined by 3 methods
   1. equals
