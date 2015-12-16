@@ -1,4 +1,3 @@
-# Tutorial 6. Structural Validation
 ## What is it?
 When talking about POJO validation we are always talking about getters/setters ...etc.  Structural validation is different.
 
