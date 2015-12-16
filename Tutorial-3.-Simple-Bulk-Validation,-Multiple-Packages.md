@@ -1,4 +1,3 @@
-# Tutorial 3. Simple Bulk Validation, Multiple Package
 ## All my Pojos are under the package top level _com.mycompany_.*
 So suppose you have your classes under one top level and you'd like to write one test to test them all.<br>
 
