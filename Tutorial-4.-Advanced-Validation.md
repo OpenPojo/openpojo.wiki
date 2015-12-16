@@ -1,4 +1,3 @@
-# Tutorial 3. Advanced Validation
 ## The Problem
 It is rarely the case that all you want to do is just validate getters and setters.<br>
 ##### Have you ever
