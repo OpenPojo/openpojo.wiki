@@ -10,8 +10,10 @@ OpenPojo's random default constructor will send a random _int_ without regards f
 ``` JAVA
 public class AgeRandomGenerator implements RandomGenerator {
   private static final Class<?>[] TYPES = = new Class<?>[] { Age.class };
-  private static final int MAX_AGE = 130; // Set your upper bound for how old someone can be.
   private static final Random RANDOM = new Random(System.currentTimeMillis());
+
+  // Set your upper bound for how old someone can be.
+  private static final int MAX_AGE = 130;
 
   public Object doGenerate(Class<?> type) {
     return new Age(RANDOM.nextInt(MAX_AGE);
