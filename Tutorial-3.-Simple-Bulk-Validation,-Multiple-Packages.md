@@ -17,8 +17,7 @@ public class MultiPackageTest {
 
   @Test
   public void validate() {
-    for (PojoClass pojoClass : pojoClasses)
-      pojoValidator.runValidation(pojoClass);
+    // [...]
   }
 }
 ```
