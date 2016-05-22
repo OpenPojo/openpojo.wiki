@@ -2,7 +2,7 @@
 It is rarely the case that all you want to do is just validate getters and setters.<br>
 ##### Have you ever
 * *Missed* a serialVersionUID on a serializable?
-* Declared something as *int* then resorted to -1 to indicate its not set?
+* Declared something as *int* then resorted to -1 to indicate it was not set?
   * Or regretted using a *primitive boolean* because you needed three states later on (unset, true and false)?
 * Declared a field *static* and modified it accidentally causing all sorts of issues?
 * Accidentally *shadowed a field* declared in a parent class?
