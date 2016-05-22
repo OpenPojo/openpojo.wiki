@@ -7,10 +7,10 @@ It is rarely the case that all you want to do is just validate getters and sette
 * Declared a field *static* and modified it accidentally causing all sorts of issues?
 * Accidentally *shadowed a field* declared in a parent class?
 
-If any of this rings a bell, you aren't alone, I have done it too, and that is why you'll want your PojoValidator to **get smarter** about what it looks for, a LOT smarter.
+If any of this rings a bell, you aren't alone, I have done it too, and that is why you'll want your Validator to **get smarter** about what it looks for, a LOT smarter.
 
 ## Possible Solution
-To make our PojoValidator smarter, we'll load it up with rules, we want to be careful around what we load it up with and the compatibility of some of those rules, here is a good list to start with:
+To make our Validator smarter, we'll load it up with rules, we want to be careful around what we load it up with and the compatibility of some of those rules, here is a good list to start with:
 
 ``` Java
 public class PojoTest {
@@ -21,58 +21,59 @@ public class PojoTest {
   private static final String POJO_PACKAGE = "com.openpojo.samplepojo";
 
   private List<PojoClass> pojoClasses;
-  private PojoValidator pojoValidator;
+  private Validator validator;
 
   @Before
   public void setup() {
     pojoClasses = PojoClassFactory.getPojoClasses(POJO_PACKAGE, null);
+    validator = ValidatorBuilder.create()
+        /****
+         * Create Rules to validate structure of the classes
+         ****/
+        // Make sure we have a getter and setter
+        .with(new GetterMustExistRule())
+        .with(new SetterMustExistRule())
 
-    pojoValidator = new PojoValidator();
+        // We don't want any primitives in our Pojos.
+        .with(new NoPrimitivesRule())
 
-    /****
-     * Create Rules to validate structure of the classes
-     ****/
-    // Make sure we have a getter and setter
-    pojoValidator.addRule(new GetterMustExistRule());
-    pojoValidator.addRule(new SetterMustExistRule());
+        // Pojo's should stay simple, don't allow nested classes, anonymous or declared.
+        .with(new NoNestedClassRule())
 
-    // We don't want any primitives in our Pojos.
-    pojoValidator.addRule(new NoPrimitivesRule());
+        // Static fields must be final
+        .with(new NoStaticExceptFinalRule())
 
-    // Pojo's should stay simple, don't allow nested classes, anonymous or declared.
-    pojoValidator.addRule(new NoNestedClassRule());
+        // Serializable must have serialVersionUID
+        .with(new SerializableMustHaveSerialVersionUIDRule())
 
-    // Static fields must be final
-    pojoValidator.addRule(new NoStaticExceptFinalRule());
+        // Don't shadow parent's field names.
+        .with(new NoFieldShadowingRule())
 
-    // Serializable must have serialVersionUID
-    pojoValidator.addRule(new SerializableMustHaveSerialVersionUIDRule());
+        // What about public fields, use one of the following rules
+        // allow them only if they are static and final.
+        .with(new NoPublicFieldsExceptStaticFinalRule())
 
-    // Don't shadow parent's field names.
-    pojoValidator.addRule(new NoFieldShadowingRule());
+        // Or you can be more restrictive and not allow ANY public fields in a Pojo.
+        // pojoValidator.addRule(new NoPublicFieldsRule());
 
-    // What about public fields, use one of the following rules
-      // allow them only if they are static and final.
-    pojoValidator.addRule(new NoPublicFieldsExceptStaticFinalRule());
+        // Finally, what if you are testing your Testing code?
+        // Make sure your tests are properly named
+        .with(new TestClassMustBeProperlyNamedRule())
 
-      // Or you can be more restrictive and not allow ANY public fields in a Pojo.
-    // pojoValidator.addRule(new NoPublicFieldsRule());
+        /****
+         * Create Testers to validate the behavior of the classes at runtime.
+         ****/
+        // Make sure our setters and getters are behaving as expected.
+        .with(new SetterTester())
+        .with(new GetterTester())
 
-    // Finally, what if you are testing your Testing code?
-    // Make sure your tests are properly named
-    pojoValidator.addRule(new TestClassMustBeProperlyNamedRule());
+        // We don't want any default values to any fields - unless they are declared final or are primitive.
+        .with(new DefaultValuesNullTester())
 
-
-    /****
-     * Create Testers to validate the behavior of the classes at runtime.
-     ****/
-    // Make sure our setters and getters are behaving as expected.
-    pojoValidator.addTester(new SetterTester());
-    pojoValidator.addTester(new GetterTester());
-
-    // We don't want any default values to any fields - unless they are declared final or are primitive.
-    pojoValidator.addTester(new DefaultValuesNullTester());
-
+        /**
+         * finalize Validator building.
+         */
+        .build();
   }
 
   @Test
@@ -82,8 +83,7 @@ public class PojoTest {
 
   @Test
   public void testPojoStructureAndBehavior() {
-   for (PojoClass pojoClass : pojoClasses)
-     pojoValidator.runValidation(pojoClass);
-   }
+    validator.validate(pojoClasses);
+  }
 }
 ```
