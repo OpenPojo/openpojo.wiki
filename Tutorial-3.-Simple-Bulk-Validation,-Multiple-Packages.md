@@ -47,28 +47,29 @@ For Example, get all classes that implement or extend _public interface Persista
 This filter enables you to get all classes based on a regular expression in their name.<br>
 For Example, get all classes that have end with "Test" in their name
 </p>
-``` Java
+
+```Java
   PojoClassFactory.getPojoClassesRecursively(packageName,
         new FilterClassName("\\w*Test\\w*$"));
 ```
 
 #### 3. FilterEnum
 This filter enables you to get all classes that are _not_ of type Enum.
-``` Java
+```Java
   PojoClassFactory.getPojoClassesRecursively(packageName,
         new FilterEnum());
 ```
 
 #### 4. FilterNonConcrete
 This filter enables you to get all classes that are concrete, (i.e. not Interface, abstract or Enum)
-``` Java
+```Java
   PojoClassFactory.getPojoClassesRecursively(packageName,
         new FilterNonConcrete());
 ```
 #### 5. FilterSyntheticClasses
 This filter enables you to get all classes that are not synthetic.<br>
 Synthetic classes are classes created in your code by the compiler.
-``` Java
+```Java
   PojoClassFactory.getPojoClassesRecursively(packageName,
         new FilterSyntheticClasses());
 ```
