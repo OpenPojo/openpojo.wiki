@@ -51,6 +51,7 @@ For Example, get all classes that have end with "Test" in their name
   PojoClassFactory.getPojoClassesRecursively(packageName,
         new FilterClassName("\\w*Test\\w*$"));
 ```
+
 #### 3. FilterEnum
 This filter enables you to get all classes that are _not_ of type Enum.
 ``` Java
