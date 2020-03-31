@@ -29,18 +29,17 @@ public class PersonTest {
   @Test
   public void validateSettersAndGetters() {
     PojoClass personPojo = PojoClassFactory.getPojoClass(Person.class);
+    Validator validator = ValidatorBuilder.create()
+                            // Lets make sure that we have a getter and a setter for every field defined.
+                            .with(new GetterMustExistRule())
+                            .with(new SetterMustExistRule())
+                            // Lets also validate that they are behaving as expected
+                            .with(new SetterTester())
+                            .with(new GetterTester())
+                            .build();
 
-    PojoValidator pojoValidator = new PojoValidator();
-    // Lets make sure that we have a getter and a setter for every field defined.
-    pojoValidator.addRule(new SetterMustExistRule());
-    pojoValidator.addRule(new GetterMustExistRule());
-
-    // Lets also validate that they are behaving as expected
-    pojoValidator.addTester(new SetterTester());
-    pojoValidator.addTester(new GetterTester());
-    
     // Start the Test
-    pojoValidator.runValidation(personPojo);
+    validator.validate(personPojo);
   }
 }
 ```
